@@ -1,3 +1,5 @@
+using System.Drawing.Text;
+
 namespace Lab5
 {
     public partial class Form1 : Form
@@ -21,14 +23,14 @@ namespace Lab5
             //select one roll radiobutton
             if (radOneRoll.Checked)
             {
-                grpMarkStats.Hide();
+                grpMarkStats.Visible=false;
                 grpOneRoll.Show();
                 grpMarkStats.ResetText();
             }
             if (radRollStats.Checked)
             {
                 grpOneRoll.Show();
-                grpMarkStats.Hide();
+                grpMarkStats.Visible = false;
                 grpOneRoll.ResetText();
             }
 
@@ -92,9 +94,9 @@ namespace Lab5
         *  Clear the labels */
         private void ClearOneRoll()
         {
-            lblDice1.Text = ToString();
-            lblDice2.Text = ToString();
-            lblRollName.Text = ToString();
+            lblDice1.ResetText();
+            lblDice2.ResetText();
+            lblRollName.ResetText();
 
         }
 
@@ -161,7 +163,7 @@ namespace Lab5
                     lblDice2.Text = "3";
                     break;
                 case 4:
-                    lblDice.Text = "4";
+                    lblDice1.Text = "4";
                     lblDice2.Text = "4";
                     break;
                 case 5:
@@ -233,19 +235,28 @@ namespace Lab5
 
 
         private void btnSwapNumbers_Click(object sender, EventArgs e)
+
         {
+
+        
+            
+        
             //call ftn DataPresent twice sending string returning boolean
+            
 
             //if data present in both labels, call SwapData sending both strings
 
             //put data back into labels
 
             //if data not present in either label display error msg
-
-
-
-
         }
+        private bool DataPresent() { return true; } 
+        
+       private bool DataPresent2() { return false; }
+
+
+
+        
 
         /* Name: DataPresent
         * Sent: string
