@@ -1,3 +1,4 @@
+using System.Diagnostics.CodeAnalysis;
 using System.Drawing.Text;
 
 namespace Lab5
@@ -79,13 +80,17 @@ namespace Lab5
             //place integers into labels
 
             // call ftn GetName sending total and returning name
+            
 
             //display name in label
             int dice1 = Convert.ToInt32(lblDice1);
-            int dice2 = Convert.ToInt32(lblDice2);
+            int dice2 = Convert.ToInt32(lblDice2); 
+
+
             
 
-        }
+        } 
+        
 
         /* Name: ClearOneRoll
          *
@@ -97,6 +102,7 @@ namespace Lab5
             lblDice1.ResetText();
             lblDice2.ResetText();
             lblRollName.ResetText();
+            
 
         }
 
@@ -177,9 +183,11 @@ namespace Lab5
                 default:
                     MessageBox.Show("Invalid number!"+ MessageBoxIcon.Error, "Aiden Parfitt");
                     break;
+                    
 
 
             }
+            return;
                 
         }
 
@@ -250,24 +258,36 @@ namespace Lab5
 
             //if data not present in either label display error msg
         }
-        private bool DataPresent() { return true; } 
-        
-       private bool DataPresent2() { return false; }
-
-
-
-        
 
         /* Name: DataPresent
         * Sent: string
-        * Return: bool (true if data, false if not) 
+        * Return: bool (true if data, false if not)
         * See if string is empty or not*/
+        private string DataPresent()
+        {
+            if (== true) 
+            {
+
+            }
+            else (== false);
+            {
+
+            }
+        }
 
 
         /* Name: SwapData
         * Sent: 2 strings
         * Return: none 
         * Swaps the memory locations of two strings*/
+        private string SwapData()
+        {
+            
+            lblDice1.Text = ToString();
+            lblDice2.Text = ToString();
+            return null;
+           
+        }
 
         private void btnGenerate_Click(object sender, EventArgs e)
         {
@@ -297,12 +317,12 @@ namespace Lab5
 
             //display data sent back in labels - average, pass and fail
             // Format average always showing 2 decimal places 
-
+            
         } // end Generate click
 
         private void radOneRoll_CheckedChanged(object sender, EventArgs e)
         {
-
+           
         }
 
         /* Name: CalcStats
