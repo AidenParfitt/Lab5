@@ -1,5 +1,8 @@
+using System.ComponentModel;
 using System.Diagnostics.CodeAnalysis;
+using System.DirectoryServices;
 using System.Drawing.Text;
+using System.Reflection.Metadata;
 
 namespace Lab5
 {
@@ -19,21 +22,12 @@ namespace Lab5
 
 
 
+
+
         private void Form1_Load(object sender, EventArgs e)
         {
             //select one roll radiobutton
-            if (radOneRoll.Checked)
-            {
-                grpMarkStats.Visible=false;
-                grpOneRoll.Show();
-                grpMarkStats.ResetText();
-            }
-            if (radRollStats.Checked)
-            {
-                grpOneRoll.Show();
-                grpMarkStats.Visible = false;
-                grpOneRoll.ResetText();
-            }
+            radOneRoll.Checked = true;
 
 
         }
@@ -65,6 +59,7 @@ namespace Lab5
                 lblAverage.ResetText();
                 radRollStats.Checked = false;
                 radRollStats.Checked = false;
+                ClearOneRoll();
             }
             if (result == DialogResult.Cancel)
             {
@@ -80,17 +75,18 @@ namespace Lab5
             //place integers into labels
 
             // call ftn GetName sending total and returning name
-            
-
+            int dice1 = rand.Next(1, 7);
+            int dice2 = rand.Next(1, 7);
+            rand.Next(1, 7);
+            int RollNum = Convert.ToInt32(lblRollName.Text);
             //display name in label
-            int dice1 = Convert.ToInt32(lblDice1);
-            int dice2 = Convert.ToInt32(lblDice2); 
 
 
-            
 
-        } 
-        
+
+
+        }
+
 
         /* Name: ClearOneRoll
          *
@@ -102,7 +98,7 @@ namespace Lab5
             lblDice1.ResetText();
             lblDice2.ResetText();
             lblRollName.ResetText();
-            
+            ClearOneRoll();
 
         }
 
@@ -128,8 +124,7 @@ namespace Lab5
             lblPass.ResetText();
             lblFail.ResetText();
             lblAverage.ResetText();
-
-
+            ClearStats();
         }
 
 
@@ -139,8 +134,10 @@ namespace Lab5
         * Simulates rolling one dice */
         private void RollDice(int RollNum)
         {
-            int dice1 = Convert.ToInt32(lblDice1.Text);
-            int dice2 = Convert.ToInt32(lblDice2.Text);
+            rand.Next(1, 7);
+            int dice1 = rand.Next(1, 7);
+            int dice2 = rand.Next(1, 7);
+
             if (dice1 > 6)
             {
                 MessageBox.Show("Invalid Numerical Value!" + MessageBoxIcon.Error, "Aiden Parfitt");
@@ -149,8 +146,8 @@ namespace Lab5
             {
                 MessageBox.Show("Invalid Numerical Value!" + MessageBoxIcon.Error, "Aiden Parfitt");
             }
-        
-              switch (RollNum)
+
+            switch (RollNum)
             {
                 case 0:
                     lblDice1.Text = "0";
@@ -181,14 +178,14 @@ namespace Lab5
                     lblDice2.Text = "6";
                     break;
                 default:
-                    MessageBox.Show("Invalid number!"+ MessageBoxIcon.Error, "Aiden Parfitt");
+                    MessageBox.Show("Invalid number!" + MessageBoxIcon.Error, "Aiden Parfitt");
                     break;
-                    
+
 
 
             }
-            return;
-                
+
+
         }
 
 
@@ -246,11 +243,11 @@ namespace Lab5
 
         {
 
-        
-            
-        
+
+
+
             //call ftn DataPresent twice sending string returning boolean
-            
+
 
             //if data present in both labels, call SwapData sending both strings
 
@@ -263,17 +260,7 @@ namespace Lab5
         * Sent: string
         * Return: bool (true if data, false if not)
         * See if string is empty or not*/
-        private string DataPresent()
-        {
-            if (== true) 
-            {
 
-            }
-            else (== false);
-            {
-
-            }
-        }
 
 
         /* Name: SwapData
@@ -282,19 +269,22 @@ namespace Lab5
         * Swaps the memory locations of two strings*/
         private string SwapData()
         {
-            
+
             lblDice1.Text = ToString();
             lblDice2.Text = ToString();
             return null;
-           
+
         }
 
         private void btnGenerate_Click(object sender, EventArgs e)
         {
             //declare variables and array
-            const int SIZE = 6;
-            int[] DiceArray = new int[SIZE];
+            const int SIZE = 150;
+            int[] MarkArray = new int[SIZE];
             int seed = Convert.ToInt32(chkSeed.Checked);
+            int Pass = Convert.ToInt32(lblPass.Text);
+            int Fail = Convert.ToInt32(lblFail.Text);
+
 
             //check if seed value
             if (chkSeed.Checked == true)
@@ -317,12 +307,18 @@ namespace Lab5
 
             //display data sent back in labels - average, pass and fail
             // Format average always showing 2 decimal places 
-            
+
         } // end Generate click
 
+        // the following class level method makes the dice groupbox appear and the stats groupbox to dissepear
         private void radOneRoll_CheckedChanged(object sender, EventArgs e)
         {
-           
+            if (radOneRoll.Checked == true)
+            {    
+                grpMarkStats.Visible = false;
+                grpOneRoll.Show();
+                grpMarkStats.ResetText();
+            }
         }
 
         /* Name: CalcStats
@@ -332,5 +328,26 @@ namespace Lab5
         * Passmark is 60%
         * Calculate average and count how many marks pass and fail
         * The pass and fail values must also get returned for display*/
+        private void CalcStats(int Fail, int Pass)
+
+        {
+            //* double average = Convert.ToDouble(lblAverage.Text);
+            //foreach ( )
+            {
+
+            }
+
+
+        }
+        // the following class level method makes the stats show up and the Roll dice to dissepear 
+        private void radRollStats_CheckedChanged(object sender, EventArgs e)
+        {
+            if (radRollStats.Checked == true)
+            {
+                grpOneRoll.Visible=false;
+                grpMarkStats.Visible = true;
+                grpOneRoll.ResetText();
+            }
+        }
     }
 }

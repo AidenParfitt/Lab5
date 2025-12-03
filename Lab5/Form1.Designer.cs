@@ -207,6 +207,7 @@
             radRollStats.TabStop = true;
             radRollStats.Text = "Mark Stats";
             radRollStats.UseVisualStyleBackColor = true;
+            radRollStats.CheckedChanged += radRollStats_CheckedChanged;
             // 
             // grpMarkStats
             // 
